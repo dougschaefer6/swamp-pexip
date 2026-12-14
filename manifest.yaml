@@ -31,3 +31,7 @@ models:
   - pexip/recording.ts
   - pexip/diagnostics.ts
   - pexip/exchange.ts
+
+# Resolve models, workflows and skills relative to this manifest (repo-root layout).
+paths:
+  base: manifest
