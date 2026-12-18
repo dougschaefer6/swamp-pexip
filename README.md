@@ -1,6 +1,6 @@
 # @dougschaefer/pexip-infinity
 
-A [Swamp](https://github.com/systeminit/swamp) extension that manages Pexip
+A [Swamp](https://github.com/swamp-club/swamp) extension that manages Pexip
 Infinity video conferencing infrastructure through the management node API.
 Fifteen model types cover the full platform lifecycle across 227 methods:
 conference management (VMRs, aliases, auto-participants, call routing, and live
@@ -20,40 +20,42 @@ The tables below cover the five core models. The other ten (`pexip-policy`,
 
 ### pexip-conference (26 methods)
 
-Conference and VMR lifecycle, live conference control, call routing, and
-history.
+`pexip-conference` covers the conference and VMR lifecycle, live conference
+control, call routing, and conference and participant history.
 
-| Method                       | Description                                                                                     |
-| ---------------------------- | ----------------------------------------------------------------------------------------------- |
-| `listVmrs`                   | List all Virtual Meeting Rooms, optionally filtered by tag                                      |
-| `createVmr`                  | Create a VMR with aliases, PINs, guest access, participant limits, and service type             |
-| `deleteVmr`                  | Delete a VMR by name                                                                            |
-| `listCallRoutingRules`       | List all gateway routing rules for incoming and outgoing call matching                          |
-| `createCallRoutingRule`      | Create a gateway routing rule with regex match, priority, protocol filter, and media encryption |
-| `listGatewayRules`           | List gateway routing rules (outbound/interop)                                                   |
-| `listActiveConferences`      | List currently active conferences with participant counts                                       |
-| `disconnectParticipant`      | Disconnect a specific participant from an active conference                                     |
-| `lockConference`             | Lock or unlock an active conference                                                             |
-| `muteParticipant`            | Mute or unmute a specific participant                                                           |
-| `muteAllGuests`              | Mute or unmute all guest participants in a conference                                           |
-| `transferParticipant`        | Transfer a participant to a different conference with a specified role                          |
-| `changeParticipantRole`      | Change a participant between chair and guest roles                                              |
-| `changeLayout`               | Change the video layout of an active conference (1:7, teams, ac, 2x2, 3x3, 4x4, 5x5, etc.)      |
-| `getConferenceHistory`       | Retrieve conference history records with optional time-range filtering                          |
-| `listAliases`                | List all conference aliases across all VMRs with substring filtering                            |
-| `addAlias`                   | Add a SIP/H.323/WebRTC alias to an existing conference                                          |
-| `deleteAlias`                | Remove an alias by ID                                                                           |
-| `listAutoParticipants`       | List automatically dialed participants (RTMP streaming, recording, always-on endpoints)         |
-| `createAutoParticipant`      | Add an auto-dial participant with protocol, role, DTMF sequence, and streaming flag             |
-| `deleteAutoParticipant`      | Remove an auto-dial participant by ID                                                           |
-| `getParticipantHistory`      | Get participant-level CDRs (codec, quality, disconnect reason) with time and conference filters |
-| `getParticipantMediaHistory` | Get media stream history for a participant (bitrate, codec, packet loss, jitter)                |
-| `listScheduledConferences`   | List time-bounded scheduled conferences                                                         |
-| `listRecurringConferences`   | List recurring conference definitions                                                           |
+| Method                       | Description                                                                                      |
+| ---------------------------- | ------------------------------------------------------------------------------------------------ |
+| `listVmrs`                   | List all Virtual Meeting Rooms, optionally filtered by tag                                       |
+| `createVmr`                  | Create a VMR with aliases, PINs, guest access, participant limits, and service type              |
+| `deleteVmr`                  | Delete a VMR by name                                                                             |
+| `updateVmr`                  | Update an existing VMR's properties (PIN, guest access, participant limit, service type, layout) |
+| `listCallRoutingRules`       | List all gateway routing rules for incoming and outgoing call matching                           |
+| `createCallRoutingRule`      | Create a gateway routing rule with regex match, priority, protocol filter, and media encryption  |
+| `listGatewayRules`           | List gateway routing rules (outbound/interop)                                                    |
+| `listActiveConferences`      | List currently active conferences with participant counts                                        |
+| `disconnectParticipant`      | Disconnect a specific participant from an active conference                                      |
+| `lockConference`             | Lock or unlock an active conference                                                              |
+| `muteParticipant`            | Mute or unmute a specific participant                                                            |
+| `muteAllGuests`              | Mute or unmute all guest participants in a conference                                            |
+| `transferParticipant`        | Transfer a participant to a different conference with a specified role                           |
+| `changeParticipantRole`      | Change a participant between chair and guest roles                                               |
+| `changeLayout`               | Change the video layout of an active conference (1:7, teams, ac, 2x2, 3x3, 4x4, 5x5, etc.)       |
+| `getConferenceHistory`       | Retrieve conference history records with optional time-range filtering                           |
+| `listAliases`                | List all conference aliases across all VMRs with substring filtering                             |
+| `addAlias`                   | Add a SIP/H.323/WebRTC alias to an existing conference                                           |
+| `deleteAlias`                | Remove an alias by ID                                                                            |
+| `listAutoParticipants`       | List automatically dialed participants (RTMP streaming, recording, always-on endpoints)          |
+| `createAutoParticipant`      | Add an auto-dial participant with protocol, role, DTMF sequence, and streaming flag              |
+| `deleteAutoParticipant`      | Remove an auto-dial participant by ID                                                            |
+| `getParticipantHistory`      | Get participant-level CDRs (codec, quality, disconnect reason) with time and conference filters  |
+| `getParticipantMediaHistory` | Get media stream history for a participant (bitrate, codec, packet loss, jitter)                 |
+| `listScheduledConferences`   | List time-bounded scheduled conferences                                                          |
+| `listRecurringConferences`   | List recurring conference definitions                                                            |
 
 ### pexip-deploy (12 methods)
 
-Azure VM provisioning, image management, capacity planning, and node lifecycle.
+`pexip-deploy` handles Azure VM provisioning, image management, capacity
+planning, and the node lifecycle, using Azure CLI alongside the Pexip API.
 
 | Method               | Description                                                                                                  |
 | -------------------- | ------------------------------------------------------------------------------------------------------------ |
@@ -72,8 +74,9 @@ Azure VM provisioning, image management, capacity planning, and node lifecycle.
 
 ### pexip-integration (36 methods)
 
-Platform integrations: event sinks, TLS, SIP, LDAP, Teams CVI, TURN, identity
-providers, media, branding, and monitoring.
+`pexip-integration` configures the platform's connections to everything around
+it, including event sinks, TLS, SIP, LDAP, Teams CVI, TURN, identity providers,
+media, branding, and monitoring.
 
 | Method                       | Description                                                                                                                                                                                                            |
 | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -116,8 +119,8 @@ providers, media, branding, and monitoring.
 
 ### pexip-otj (18 methods)
 
-One-Touch-Join calendar connectors: endpoints, groups, profiles, meeting rules,
-calendar deployments, and status.
+`pexip-otj` manages the One-Touch-Join calendar connectors, covering endpoints,
+groups, profiles, meeting rules, calendar deployments, and status.
 
 | Method                        | Description                                                                                                                                                                                                                                                                                                                                                                                                           |
 | ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -159,43 +162,51 @@ regex-escaped forms, and a pattern that covers only one of them is reported.
 
 ### pexip-platform (25 methods)
 
-System configuration, node management, DNS/NTP, licensing, alarms, backups, and
-platform commands.
+`pexip-platform` handles system configuration, node management, DNS/NTP,
+licensing, alarms, backups, and platform commands such as upgrades and
+diagnostic snapshots.
 
-| Method                 | Description                                                                                       |
-| ---------------------- | ------------------------------------------------------------------------------------------------- |
-| `getConfig`            | Get global system configuration (DNS, NTP, SIP domain, enabled protocols, proxying mode)          |
-| `updateConfig`         | Patch global configuration fields (SIP domain, protocol toggles, DNS/NTP servers)                 |
-| `listNodes`            | List all conferencing and proxying worker nodes registered to the platform                        |
-| `getNodeStatus`        | Get runtime status of all worker nodes (media load, signaling load, current calls, version)       |
-| `setMaintenanceMode`   | Enable or disable maintenance mode on a conferencing node to drain calls before maintenance       |
-| `listDnsServers`       | List configured DNS servers                                                                       |
-| `addDnsServer`         | Add a DNS server by IP address                                                                    |
-| `listNtpServers`       | List configured NTP servers                                                                       |
-| `addNtpServer`         | Add an NTP server by address or FQDN                                                              |
-| `getParticipantMedia`  | Get live media stream statistics for an active participant (bitrate, codec, packet loss, jitter)  |
-| `getNodeStatistics`    | Get detailed load statistics for a specific worker node                                           |
-| `listLocations`        | List all system locations (logical groupings for nodes with overflow configuration)               |
-| `createLocation`       | Create a system location with optional policy server and event sink URLs                          |
-| `getLicenseStatus`     | Get current license status, usage counts, and expiry                                              |
-| `listAlarms`           | List all active platform alarms                                                                   |
-| `createBackup`         | Create an encrypted configuration backup on the management node                                   |
-| `restoreBackup`        | Restore a configuration backup by ID (overwrites current configuration)                           |
-| `upgrade`              | Initiate a platform upgrade after uploading the upgrade package                                   |
-| `takeSnapshot`         | Take a diagnostic snapshot for Pexip support with configurable log duration                       |
-| `dialParticipant`      | Dial out to a SIP/H.323/RTMP destination and add it to a conference                               |
-| `disconnectConference` | Disconnect all participants and end a conference                                                  |
-| `startCloudNode`       | Start a dynamic bursting cloud node in Azure by instance ID                                       |
-| `listBackups`          | List available configuration backups                                                              |
-| `inventory`            | Full platform inventory: system config, worker nodes, locations, licenses, and alarms in one call |
+| Method                 | Description                                                                                                                                           |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `getConfig`            | Get global system configuration (DNS, NTP, SIP domain, enabled protocols, proxying mode)                                                              |
+| `updateConfig`         | Patch global configuration fields (SIP domain, protocol toggles, DNS/NTP servers)                                                                     |
+| `listNodes`            | List all conferencing and proxying worker nodes registered to the platform                                                                            |
+| `getNodeStatus`        | Get runtime status of all worker nodes (media load, signaling load, current calls, version)                                                           |
+| `setMaintenanceMode`   | Enable or disable maintenance mode on a conferencing node to drain calls before maintenance                                                           |
+| `listDnsServers`       | List configured DNS servers                                                                                                                           |
+| `addDnsServer`         | Add a DNS server by IP address                                                                                                                        |
+| `listNtpServers`       | List configured NTP servers                                                                                                                           |
+| `addNtpServer`         | Add an NTP server by address or FQDN                                                                                                                  |
+| `getParticipantMedia`  | Get live media stream statistics for an active participant (bitrate, codec, packet loss, jitter)                                                      |
+| `getNodeStatistics`    | Get detailed load statistics for a specific worker node                                                                                               |
+| `listLocations`        | List all system locations (logical groupings for nodes with overflow configuration)                                                                   |
+| `createLocation`       | Create a system location with optional policy server and event sink URLs                                                                              |
+| `getLicenseStatus`     | Get current license status, usage counts, and expiry                                                                                                  |
+| `listAlarms`           | List all active platform alarms                                                                                                                       |
+| `createBackup`         | Create an encrypted configuration backup on the management node                                                                                       |
+| `restoreBackup`        | Restore a configuration backup by ID (overwrites current configuration)                                                                               |
+| `upgrade`              | Initiate a platform upgrade after uploading the upgrade package                                                                                       |
+| `takeSnapshot`         | Take a diagnostic snapshot for Pexip support with configurable log duration                                                                           |
+| `dialParticipant`      | Dial out to a SIP/H.323/RTMP destination and add it to a conference                                                                                   |
+| `disconnectConference` | Disconnect all participants and end a conference                                                                                                      |
+| `startCloudNode`       | Start a dynamic bursting cloud node in Azure by instance ID                                                                                           |
+| `listBackups`          | List available configuration backups                                                                                                                  |
+| `sync`                 | Refresh node status, license state and active alarms in one call (getNodeStatus, getLicenseStatus and listAlarms together); safe to run on a schedule |
+| `inventory`            | Full platform inventory: system config, worker nodes, locations, licenses, and alarms in one call                                                     |
 
 ## Installation
+
+The extension installs from the swamp registry with a single pull:
 
 ```bash
 swamp extension pull @dougschaefer/pexip-infinity
 ```
 
 ## Setup
+
+Setup comes down to storing the management node credentials in a vault, creating
+one model instance per type you plan to use, and giving the deploy model its
+Azure scope.
 
 ### 1. Store Pexip management node credentials
 
@@ -210,6 +221,9 @@ swamp vault put pexip password="YOUR_PASSWORD" -f
 ```
 
 ### 2. Create model instances
+
+Each instance reads its credentials from the vault through CEL, so nothing
+sensitive lands in the model definition:
 
 ```bash
 swamp model create @dougschaefer/pexip-conference my-pexip-conf \
@@ -239,6 +253,9 @@ swamp model create @dougschaefer/pexip-deploy my-pexip-deploy \
 
 ### 4. Run methods
 
+With the instances in place, methods run by instance name, and `--json` returns
+the structured result:
+
 ```bash
 swamp model method run my-pexip-conf listVmrs --json
 swamp model method run my-pexip-platform inventory --json
@@ -265,4 +282,4 @@ conferencing nodes, D16ls_v5 for medium, and D32ls_v5 for large.
 
 ## License
 
-MIT -- see [LICENSE](LICENSE)
+MIT. See [LICENSE](LICENSE) for details.
